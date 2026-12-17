@@ -16,19 +16,34 @@ Es una página estática que se diseñó primero para móvil y se adapta a PC. T
 
 En cuanto al cumplimiento, la página no hace promesas de salud ni de ingresos. Incluye un aviso legal de Herbalife en el pie y lleva `noindex` para que los buscadores no la tomen como su sitio oficial.
 
+## Servicios a negociar (`servicios.html`)
+
+Es una segunda página, separada de la landing: un **boceto de negociación** con los servicios que se pueden construir para su negocio. Se enlaza discretamente desde el pie de la landing y tiene enlaces de vuelta a ella. Incluye:
+
+- El catálogo por fases: inicial (01–04), fase 2 (05–06) y fase 3 (07–08).
+- Cómo trabajo y el costo del tiempo: $13,5/h, bloques de ~2 h diarias, cobro por fase cerrada y una parte negociable como intercambio. Trae una calculadora de referencia.
+- La ventaja de trabajar con IA más revisión humana.
+- Los costos que corren por cuenta de ella.
+- El cierre con la fase inicial como piloto medible.
+
+Nada de lo que propone es definitivo hasta acordarlo por escrito.
+
 ## Cómo verla
 
-- **Local**: abre `index.html` en el navegador. Funciona sin servidor.
-- **GitHub Pages**: en *Settings → Pages*, elige la rama `main` y la carpeta `/ (root)`. Queda publicada en `https://chrisbracco.github.io/lilibusiness-ve/`.
+- **Local**: abre `index.html` o `servicios.html` en el navegador. Funcionan sin servidor.
+- **GitHub Pages**: en *Settings → Pages*, elige la rama `main` y la carpeta `/ (root)`. Quedan publicadas en `https://chrisbracco.github.io/lilibusiness-ve/` y `https://chrisbracco.github.io/lilibusiness-ve/servicios.html`.
 
 Las tipografías (Cormorant Garamond y Manrope) y las animaciones (GSAP, ScrollTrigger y Lenis) se cargan desde CDN. Si no cargan, la página se ve completa, solo que sin animación. Lo mismo pasa si el visitante tiene activado "reducir movimiento".
 
 ## Estructura
 
 ```
-index.html            Página
-assets/css/styles.css Estilos (paleta, tipografía, responsive)
-assets/js/main.js     Animaciones, scroll suave y enlaces de WhatsApp
+index.html               Landing
+servicios.html           Servicios a negociar (boceto de negociación)
+assets/css/styles.css    Estilos base compartidos (paleta, tipografía, responsive)
+assets/css/servicios.css Estilos propios de servicios.html
+assets/js/main.js        Landing: animaciones, scroll suave y enlaces de WhatsApp
+assets/js/servicios.js   Servicios: animaciones y calculadora de referencia
 ```
 
 ## Pendiente (antes de convertirla en sitio real)
