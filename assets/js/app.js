@@ -1,3 +1,332 @@
+/* App de la propuesta (se carga bajo demanda desde site.js al entrar a una vista #/...).
+   Incluye: datos demo + persistencia (localStorage), gráficas SVG propias y vistas.
+   Ningún dato de las personas demo corresponde a personas reales. */
+
+/* Persistencia DEMO en localStorage + generador de ~100 personas ficticias.
+   Ningún dato aquí corresponde a personas reales. */
+
+(function () {
+  'use strict';
+
+  var KEY = 'lili-app-demo-v1';
+  var CFG = window.LILI_CONFIG;
+
+  // ---------- Fechas (locales, AAAA-MM-DD) ----------
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function today() { return iso(new Date()); }
+  function addDays(isoDate, n) {
+    var p = isoDate.split('-').map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    d.setDate(d.getDate() + n);
+    return iso(d);
+  }
+  function daysBetween(a, b) {
+    var pa = a.split('-').map(Number), pb = b.split('-').map(Number);
+    return Math.round((new Date(pb[0], pb[1] - 1, pb[2]) - new Date(pa[0], pa[1] - 1, pa[2])) / 86400000);
+  }
+
+  // ---------- RNG determinístico ----------
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  var FIRST = ['Ana', 'María', 'Carla', 'Daniela', 'Gabriela', 'Valentina', 'Andrea', 'Paola', 'Luisa', 'Fernanda',
+    'Mariana', 'Sofía', 'Isabel', 'Patricia', 'Carolina', 'Verónica', 'Rosa', 'Elena', 'Claudia', 'Natalia',
+    'Adriana', 'Beatriz', 'Diana', 'Laura', 'Mónica', 'Sandra', 'Yolanda', 'Milagros', 'Josefina', 'Karina',
+    'Luis', 'José', 'Carlos', 'Miguel', 'Andrés', 'Jorge', 'Rafael', 'Pedro', 'Daniel', 'Ricardo'];
+  var MEALS = {
+    'Desayuno': ['Batido + fruta', 'Arepa con huevo', 'Avena con fruta', 'Pan integral con queso', 'Yogur con granola'],
+    'Media mañana': ['Fruta', 'Puñado de frutos secos', 'Yogur', 'Té', 'Nada'],
+    'Almuerzo': ['Pollo con ensalada', 'Pescado con arroz', 'Carne con vegetales', 'Pasta con vegetales', 'Lentejas con arroz'],
+    'Merienda': ['Fruta', 'Galletas', 'Batido', 'Café con leche', 'Nada'],
+    'Cena': ['Ensalada con atún', 'Arepa con pollo', 'Sopa de vegetales', 'Tortilla de vegetales', 'Batido']
+  };
+  var NOTES = ['Prefiere horario de tarde.', 'Viene acompañada de una amiga.', 'Pidió recordar la cita por WhatsApp.',
+    'Le cuesta registrar la cena: reforzar.', 'Interesada en eventos de comunidad.', 'Consultar si quiere pasar a otro tipo de servicio.'];
+
+  var CRM = ['prospecto', 'evaluacion', 'activo', 'inactivo', 'preferente', 'distribuidor'];
+
+  function pick(r, arr) { return arr[Math.floor(r() * arr.length)]; }
+  function round(n, d) { var f = Math.pow(10, d || 1); return Math.round(n * f) / f; }
+
+  function makePerson(r, i, t) {
+    var servicios = CFG.servicios;
+    var id = 'p' + String(i + 1).padStart(3, '0');
+    var first = FIRST[i % FIRST.length];
+    var initial = String.fromCharCode(65 + Math.floor(r() * 26));
+    var roll = r();
+    var status = roll < .55 ? 'activo' : roll < .63 ? 'evaluacion' : roll < .73 ? 'prospecto'
+      : roll < .88 ? 'inactivo' : roll < .97 ? 'preferente' : 'distribuidor';
+    var engaged = status === 'activo' || status === 'preferente' || status === 'distribuidor';
+    var svc = servicios[Math.floor(r() * servicios.length)];
+
+    var p = {
+      id: id,
+      demo: true,
+      name: first + ' ' + initial + '.',
+      email: 'persona' + (i + 1) + '@demo.local',
+      type: svc.id,
+      status: status,
+      createdAt: addDays(t, -Math.floor(20 + r() * 160)),
+      heightCm: Math.round(150 + r() * 30),
+      measurements: [],
+      meals: {},
+      consumption: {},
+      notes: [],
+      planText: '',
+      lastContact: addDays(t, -Math.floor(r() * 25)),
+      nextFollowUp: addDays(t, Math.floor(r() * 12) - 2),
+      nextAppointment: engaged || status === 'evaluacion' ? addDays(t, 1 + Math.floor(r() * 10)) : '',
+      phone: '',
+      instagram: ''
+    };
+    if (r() < .14) p.nextFollowUp = t;
+
+    // Medidas: cada ~14 días
+    if (status !== 'prospecto') {
+      var n = status === 'evaluacion' ? 1 : 2 + Math.floor(r() * 6);
+      var w = 55 + r() * 40, waist = 70 + r() * 35, hip = 90 + r() * 30, fat = 22 + r() * 18;
+      var start = engaged ? addDays(t, -(n - 1) * 14 - Math.floor(r() * 4)) : addDays(t, -(n - 1) * 14 - 30 - Math.floor(r() * 30));
+      for (var k = 0; k < n; k++) {
+        p.measurements.push({ date: addDays(start, k * 14), peso: round(w), cintura: round(waist), cadera: round(hip), grasa: round(fat) });
+        w += -0.9 + r() * 1.2; waist += -1 + r() * 1.3; hip += -0.8 + r() * 1.1; fat += -0.6 + r() * 0.8;
+      }
+    }
+
+    // Check-in de comidas y consumo: últimos 14 días para personas activas
+    if (engaged) {
+      var rate = .45 + r() * .5;
+      for (var d = 13; d >= 0; d--) {
+        var day = addDays(t, -d);
+        if (r() < rate) {
+          var entry = {};
+          CFG.comidas.forEach(function (m) { entry[m] = pick(r, MEALS[m] || ['Registro demo']); });
+          p.meals[day] = entry;
+          var c = {};
+          svc.consumos.forEach(function (item) { if (r() < .8) c[item.id] = true; });
+          p.consumption[day] = c;
+        }
+      }
+      if (r() < .3) { delete p.meals[t]; delete p.consumption[t]; }
+    }
+
+    if (r() < .35) p.notes.push({ date: addDays(t, -Math.floor(r() * 20)), text: pick(r, NOTES) + ' (nota demo)' });
+    return p;
+  }
+
+  function seed() {
+    var r = rng(20261218);
+    var t = today();
+    var people = [];
+    for (var i = 0; i < 100; i++) people.push(makePerson(r, i, t));
+    // La persona demo para "Entrar con perfil demo" siempre tiene historial completo
+    var demo = people[0];
+    demo.status = 'activo';
+    demo.name = 'Ana R.';
+    demo.nextAppointment = addDays(t, 3);
+    if (demo.measurements.length < 4) {
+      demo.measurements = [];
+      var w = 72.4;
+      for (var k = 0; k < 6; k++) {
+        demo.measurements.push({ date: addDays(t, -70 + k * 14), peso: round(w), cintura: round(86 - k * .7), cadera: round(104 - k * .5), grasa: round(33 - k * .4) });
+        w -= .4 + (k % 2) * .3;
+      }
+    }
+    if (Object.keys(demo.meals).length < 6) {
+      var dsvc = service(demo.type);
+      for (var d = 13; d >= 1; d--) {
+        if (d % 4 === 0) continue;
+        var day = addDays(t, -d), entry = {}, c = {};
+        CFG.comidas.forEach(function (m, j) { entry[m] = (MEALS[m] || ['Registro demo'])[(d + j) % 5]; });
+        dsvc.consumos.forEach(function (item, j) { if ((d + j) % 5) c[item.id] = true; });
+        demo.meals[day] = entry;
+        demo.consumption[day] = c;
+      }
+    }
+    delete demo.meals[t];
+    delete demo.consumption[t];
+    return { version: 1, seededAt: t, currentUserId: null, people: people };
+  }
+
+  var state;
+  function load() {
+    try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; }
+    if (!state || state.version !== 1 || !Array.isArray(state.people)) { state = seed(); save(); }
+    return state;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* almacenamiento lleno o bloqueado */ }
+  }
+  function reset() { localStorage.removeItem(KEY); return load(); }
+
+  function person(id) { return state.people.find(function (p) { return p.id === id; }); }
+  function current() { return state.currentUserId ? person(state.currentUserId) : null; }
+  function service(id) { return CFG.servicios.find(function (s) { return s.id === id; }) || CFG.servicios[0]; }
+
+  function addPerson(data) {
+    var t = today();
+    var p = {
+      id: 'u' + Date.now().toString(36),
+      demo: false,
+      name: data.name,
+      email: data.email,
+      type: data.type,
+      status: 'evaluacion',
+      createdAt: t,
+      heightCm: null,
+      measurements: [],
+      meals: {},
+      consumption: {},
+      notes: [],
+      planText: '',
+      lastContact: t,
+      nextFollowUp: addDays(t, 1),
+      nextAppointment: addDays(t, 7),
+      phone: '',
+      instagram: '',
+      consentAt: new Date().toISOString()
+    };
+    state.people.unshift(p);
+    state.currentUserId = p.id;
+    save();
+    return p;
+  }
+
+  // ---------- Métricas ----------
+  function lastActivity(p) {
+    var days = Object.keys(p.meals).concat(p.measurements.map(function (m) { return m.date; }));
+    return days.sort().pop() || '';
+  }
+  function isActive(p) {
+    if (p.status === 'inactivo' || p.status === 'prospecto') return false;
+    var la = lastActivity(p);
+    return !!la && daysBetween(la, today()) <= 14;
+  }
+  function hasCheckinToday(p) { return !!p.meals[today()]; }
+  function checkinRate(p, days) {
+    var t = today(), n = 0;
+    for (var d = 0; d < days; d++) if (p.meals[addDays(t, -d)]) n++;
+    return n / days;
+  }
+  function consumptionRate(p, days) {
+    var t = today(), svc = service(p.type), done = 0, total = 0;
+    for (var d = 0; d < days; d++) {
+      var c = p.consumption[addDays(t, -d)];
+      if (!c) continue;
+      svc.consumos.forEach(function (item) { total++; if (c[item.id]) done++; });
+    }
+    return total ? done / total : 0;
+  }
+
+  window.Store = {
+    load: load, save: save, reset: reset,
+    get state() { return state; },
+    person: person, current: current, service: service, addPerson: addPerson,
+    lastActivity: lastActivity, isActive: isActive, hasCheckinToday: hasCheckinToday,
+    checkinRate: checkinRate, consumptionRate: consumptionRate,
+    today: today, addDays: addDays, daysBetween: daysBetween, CRM: CRM
+  };
+})();
+
+/* Gráficas propias en SVG (sin librerías: funcionan offline). */
+
+(function () {
+  'use strict';
+
+  var fmtDate = new Intl.DateTimeFormat('es-VE', { day: 'numeric', month: 'short' });
+  function d(isoDate) { var p = isoDate.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+  function n(v) { return String(Math.round(v * 10) / 10).replace('.', ','); }
+
+  /* Línea de progreso. points: [{date:'AAAA-MM-DD', value:Number}] */
+  function line(points, opts) {
+    opts = opts || {};
+    var W = 340, H = 170, L = 36, R = 14, T = 16, B = 28;
+    var color = opts.color || '#9C4B55';
+    var unit = opts.unit || '';
+    var uid = 'g' + Math.random().toString(36).slice(2, 8);
+    points = (points || []).filter(function (p) { return typeof p.value === 'number' && !isNaN(p.value); });
+
+    if (points.length === 0) {
+      return '<div class="chart-empty">Aún no hay registros para graficar.</div>';
+    }
+
+    var xs = points.map(function (p) { return d(p.date).getTime(); });
+    var ys = points.map(function (p) { return p.value; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+    var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var pad = Math.max((y1 - y0) * 0.25, 1);
+    y0 -= pad; y1 += pad;
+    if (x1 === x0) { x0 -= 86400000; x1 += 86400000; }
+
+    function X(t) { return L + (t - x0) / (x1 - x0) * (W - L - R); }
+    function Y(v) { return T + (1 - (v - y0) / (y1 - y0)) * (H - T - B); }
+
+    var pts = points.map(function (p, i) { return [X(xs[i]), Y(p.value)]; });
+    var path = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    var area = path + ' L' + pts[pts.length - 1][0].toFixed(1) + ' ' + (H - B) + ' L' + pts[0][0].toFixed(1) + ' ' + (H - B) + ' Z';
+
+    var grid = '';
+    for (var g = 0; g <= 3; g++) {
+      var gv = y0 + (y1 - y0) * g / 3, gy = Y(gv);
+      grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" class="c-grid"/>' +
+        '<text x="' + (L - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" class="c-label" text-anchor="end">' + n(gv) + '</text>';
+    }
+
+    var dots = pts.map(function (p, i) {
+      return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.6" class="c-dot" style="stroke:' + color + '">' +
+        '<title>' + fmtDate.format(d(points[i].date)) + ': ' + n(points[i].value) + ' ' + unit + '</title></circle>';
+    }).join('');
+
+    var last = pts[pts.length - 1];
+    var lastLabel = '<text x="' + Math.min(last[0], W - R - 2).toFixed(1) + '" y="' + (last[1] - 9).toFixed(1) + '" class="c-value" text-anchor="end" style="fill:' + color + '">' +
+      n(points[points.length - 1].value) + ' ' + unit + '</text>';
+
+    var xl = '<text x="' + L + '" y="' + (H - 8) + '" class="c-label">' + fmtDate.format(d(points[0].date)) + '</text>' +
+      (points.length > 1 ? '<text x="' + (W - R) + '" y="' + (H - 8) + '" class="c-label" text-anchor="end">' + fmtDate.format(d(points[points.length - 1].date)) + '</text>' : '');
+
+    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (opts.label || 'Gráfica de progreso') + '">' +
+      '<defs><linearGradient id="' + uid + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="' + color + '" stop-opacity=".28"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+      grid +
+      '<path d="' + area + '" fill="url(#' + uid + ')"/>' +
+      '<path d="' + path + '" class="c-line" style="stroke:' + color + '"/>' +
+      dots + lastLabel + xl + '</svg>';
+  }
+
+  /* Dona. segments: [{label, value, color}] */
+  function donut(segments, center) {
+    var total = segments.reduce(function (s, x) { return s + x.value; }, 0) || 1;
+    var r = 42, c = 2 * Math.PI * r, off = 0;
+    var arcs = segments.map(function (s) {
+      var len = s.value / total * c;
+      var a = '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + s.color + '" stroke-width="16" stroke-dasharray="' +
+        Math.max(len - 2, 0).toFixed(2) + ' ' + (c - Math.max(len - 2, 0)).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 60 60)"><title>' + s.label + ': ' + s.value + '</title></circle>';
+      off += len;
+      return a;
+    }).join('');
+    return '<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="Distribución">' +
+      '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="#EFE6DB" stroke-width="16"/>' + arcs +
+      (center ? '<text x="60" y="58" text-anchor="middle" class="d-num">' + center[0] + '</text><text x="60" y="74" text-anchor="middle" class="d-lab">' + center[1] + '</text>' : '') +
+      '</svg>';
+  }
+
+  /* Anillo de progreso (0..1) */
+  function ring(p, color) {
+    var r = 26, c = 2 * Math.PI * r, len = Math.max(0, Math.min(1, p)) * c;
+    return '<svg class="ring" viewBox="0 0 64 64" aria-hidden="true">' +
+      '<circle cx="32" cy="32" r="' + r + '" fill="none" stroke="#EEF3E8" stroke-width="7"/>' +
+      (len > 0.5 ? '<circle cx="32" cy="32" r="' + r + '" fill="none" stroke="' + (color || '#6FA843') + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + len.toFixed(2) + ' ' + c.toFixed(2) + '" transform="rotate(-90 32 32)"/>' : '') +
+      '<text x="32" y="37" text-anchor="middle" class="r-num">' + Math.round(p * 100) + '%</text></svg>';
+  }
+
+  window.Charts = { line: line, donut: donut, ring: ring };
+})();
+
 /* App boceto de Lili · router por hash + vistas (vanilla JS, sin dependencias). */
 
 (function () {
@@ -8,7 +337,7 @@
   var C = window.Charts;
   S.load();
 
-  var view = document.getElementById('view');
+  var view = document.getElementById('app-view');
   var PENDING = 'Por confirmar con Lili';
 
   // ===================================================================
@@ -79,7 +408,7 @@
   function statusBadge(s) { return '<span class="badge st-' + s + '">' + (STATUS[s] || s) + '</span>'; }
   function demoBadge(p) { return p && p.demo ? '<span class="badge badge-demo">Demo</span>' : ''; }
 
-  var TYPE_COLORS = ['#8B7AB8', '#E3B7AC', '#B7A9D6', '#C98F80', '#6A5A9C'];
+  var TYPE_COLORS = ['#9C4B55', '#A89483', '#6E5A4D', '#C7AE96', '#2A201B'];
   function typeColor(id) {
     var i = CFG.servicios.findIndex(function (s) { return s.id === id; });
     return TYPE_COLORS[(i < 0 ? 0 : i) % TYPE_COLORS.length];
@@ -181,85 +510,6 @@
   }
 
   // ===================================================================
-  // 1 · Landing de la app
-  // ===================================================================
-  function vLanding() {
-    var svcCards = CFG.servicios.map(function (s) {
-      return '<article class="card svc">' +
-        '<span class="svc-dot" style="background:' + typeColor(s.id) + '"></span>' +
-        '<h3>' + esc(s.nombre) + '</h3>' +
-        '<p>' + esc(s.descripcion) + '</p>' +
-        '<ul class="chips">' + s.consumos.map(function (c) { return '<li class="chip chip-green">' + esc(c.nombre) + '</li>'; }).join('') + '</ul>' +
-        '<p class="svc-price"><span>Precio</span>' + (s.precio != null ? esc(s.precio) : '<span class="pending">' + PENDING + '</span>') + '</p>' +
-      '</article>';
-    }).join('');
-
-    return '' +
-    '<section class="hero wrap">' +
-      '<div class="hero-copy">' +
-        '<p class="eyebrow">Propuesta de app · boceto demo</p>' +
-        '<h1>Tu bienestar, <em>sin papelitos.</em></h1>' +
-        '<p class="lead">Registra lo que comes, tus medidas y lo que tomas en cada visita. Lili ve tu avance antes de atenderte y dedica el tiempo a lo importante: acompañarte.</p>' +
-        '<div class="hero-actions">' +
-          '<a class="btn btn-primary btn-lg" href="#/registro">Empieza ya ' + icon('arrow') + '</a>' +
-          '<button class="btn btn-ghost btn-lg" type="button" data-action="demo-login">Ver con perfil demo</button>' +
-        '</div>' +
-        contactButtons() +
-      '</div>' +
-      '<div class="hero-visual" aria-hidden="true">' +
-        '<div class="phone">' +
-          '<div class="phone-top"><span>Hoy</span><span class="badge badge-demo">Demo</span></div>' +
-          '<div class="pv-card"><p class="pv-k">Lo que te toca hoy</p>' +
-            '<div class="pv-row done">' + icon('check') + '<span>Batido</span></div>' +
-            '<div class="pv-row done">' + icon('check') + '<span>Potecito 1</span></div>' +
-            '<div class="pv-row"><span class="pv-circle"></span><span>Potecito 2</span></div>' +
-          '</div>' +
-          '<div class="pv-card"><p class="pv-k">Tu progreso</p>' +
-            C.line([{ date: S.addDays(S.today(), -56), value: 72.4 }, { date: S.addDays(S.today(), -42), value: 72 }, { date: S.addDays(S.today(), -28), value: 71.3 }, { date: S.addDays(S.today(), -14), value: 70.9 }, { date: S.today(), value: 70.2 }], { unit: 'kg', label: 'Ejemplo de gráfica' }) +
-          '</div>' +
-          '<div class="pv-card pv-cta">' + icon('cal') + '<span>Próxima cita · jueves</span></div>' +
-        '</div>' +
-      '</div>' +
-    '</section>' +
-
-    '<section class="wrap block">' +
-      '<div class="block-head"><p class="eyebrow">Qué hay aquí</p><h2>Una app, <em>tres miradas.</em></h2></div>' +
-      '<div class="grid-3">' +
-        '<a class="card feature" href="#/panel">' + '<span class="f-icon">' + icon('user') + '</span><h3>Para ti</h3><p>Check-in de comidas, tus medidas con su gráfica, lo que te toca tomar hoy y tu plan de alimentación.</p><span class="f-link">Ver mi panel ' + icon('arrow') + '</span></a>' +
-        '<a class="card feature" href="#/lili">' + '<span class="f-icon">' + icon('chart') + '</span><h3>Para Lili</h3><p>Cómo va cada persona antes de atenderla, quién no hizo check-in, seguimientos del día y un CRM ligero.</p><span class="f-link">Ver panel de Lili ' + icon('arrow') + '</span></a>' +
-        '<a class="card feature" href="#/herbalife">' + '<span class="f-icon f-green">' + icon('leaf') + '</span><h3>Herbalife con Lili</h3><p>Los dos caminos para registrarte con Lili como patrocinadora, explicados paso a paso.</p><span class="f-link">Ver cómo ' + icon('arrow') + '</span></a>' +
-      '</div>' +
-    '</section>' +
-
-    '<section class="wrap block">' +
-      '<div class="block-head"><p class="eyebrow">Cómo funciona</p><h2>Evaluación, plan <em>y seguimiento.</em></h2></div>' +
-      '<ol class="how">' +
-        '<li class="card"><span class="how-n">1</span><h3>Evaluación</h3><p>En el comercio te pesas y registras estatura, peso y medidas. Queda guardado, sin papel.</p></li>' +
-        '<li class="card"><span class="how-n">2</span><h3>Plan</h3><p>Lili te asigna tu plan de alimentación y lo que tomas en cada visita según tu tipo de usuario.</p></li>' +
-        '<li class="card"><span class="how-n">3</span><h3>Seguimiento</h3><p>Haces check-in de tus comidas, marcas tu consumo y ves tu progreso con tus propios registros.</p></li>' +
-      '</ol>' +
-    '</section>' +
-
-    '<section class="wrap block">' +
-      '<div class="block-head"><p class="eyebrow">Servicios y tipos de usuario</p><h2>Según tu tipo, <em>lo que te toca.</em></h2>' +
-        '<p class="block-sub"><span class="badge badge-pending">Placeholder</span> Nombres, descripciones, consumos y precios se editan en <code>app/js/config.js</code> cuando Lili los confirme.</p></div>' +
-      '<div class="grid-3">' + svcCards + '</div>' +
-    '</section>' +
-
-    '<section class="wrap block">' +
-      '<div class="card result">' +
-        '<div><p class="eyebrow">El resultado</p><h2>Menos papeleo, <em>más tiempo con cada persona.</em></h2></div>' +
-        '<ul class="result-list">' +
-          '<li>' + icon('check') + 'Todo queda registrado: adiós pizarras y papelitos.</li>' +
-          '<li>' + icon('check') + 'Lili llega a cada atención sabiendo cómo vas.</li>' +
-          '<li>' + icon('check') + 'Tu progreso en una gráfica, con tus propios datos.</li>' +
-        '</ul>' +
-        '<a class="btn btn-primary btn-lg" href="#/registro">Empieza ya ' + icon('arrow') + '</a>' +
-      '</div>' +
-    '</section>';
-  }
-
-  // ===================================================================
   // 2 · Registro
   // ===================================================================
   function vRegister() {
@@ -323,9 +573,9 @@
 
     return '<section class="wrap narrow-wide">' +
       '<div class="panel-head">' +
-        '<span class="avatar">' + esc(initials(p.name)) + '</span>' +
+        '<span class="av">' + esc(initials(p.name)) + '</span>' +
         '<div><p class="muted small">' + esc(dLong(S.today())) + '</p><h1 class="h-page">Hola, ' + esc(p.name.split(' ')[0]) + '</h1>' +
-        '<p class="tags"><span class="badge" style="--bc:' + typeColor(p.type) + '">' + esc(svc.nombre) + '</span>' + demoBadge(p) + '</p></div>' +
+        '<p class="tags"><span class="badge badge-type" style="--bc:' + typeColor(p.type) + '">' + esc(svc.nombre) + '</span>' + demoBadge(p) + '</p></div>' +
       '</div>' +
       '<div class="card appt">' + icon('cal') +
         '<div><p class="appt-k">Próxima cita</p><p class="appt-v">' + (p.nextAppointment ? esc(dLong(p.nextAppointment)) + ' · ' + relDays(p.nextAppointment) : 'Por agendar') + '</p></div>' +
@@ -415,10 +665,10 @@
 
   function userProgress(p) {
     var last = p.measurements[p.measurements.length - 1];
-    return '<div class="tiles">' +
-      '<div class="tile"><p class="t-k">Último peso</p><p class="t-v">' + (last ? num(last.peso) + ' <small>kg</small>' : '—') + '</p></div>' +
-      '<div class="tile"><p class="t-k">Desde tu primer registro</p><p class="t-v">' + deltaText(p, 'peso', 'kg') + '</p></div>' +
-      '<div class="tile"><p class="t-k">Registros</p><p class="t-v">' + p.measurements.length + '</p></div>' +
+    return '<div class="kgrid">' +
+      '<div class="ktile"><p class="t-k">Último peso</p><p class="t-v">' + (last ? num(last.peso) + ' <small>kg</small>' : '—') + '</p></div>' +
+      '<div class="ktile"><p class="t-k">Desde tu primer registro</p><p class="t-v">' + deltaText(p, 'peso', 'kg') + '</p></div>' +
+      '<div class="ktile"><p class="t-k">Registros</p><p class="t-v">' + p.measurements.length + '</p></div>' +
     '</div>' +
     '<div class="grid-2">' +
       '<article class="card">' +
@@ -445,10 +695,10 @@
 
   function planBlock(p, svc) {
     if (p.planText && p.planText.trim()) {
-      return '<p class="plan-src"><span class="badge badge-violet">Plan personalizado</span> asignado por Lili</p>' +
+      return '<p class="plan-src"><span class="badge badge-accent">Plan personalizado</span> asignado por Lili</p>' +
         '<div class="plan-text">' + esc(p.planText).replace(/\n/g, '<br>') + '</div>';
     }
-    return '<p class="plan-src"><span class="badge badge-violet">Plantilla</span> de ' + esc(svc.nombre) + '</p>' +
+    return '<p class="plan-src"><span class="badge badge-accent">Plantilla</span> de ' + esc(svc.nombre) + '</p>' +
       '<ul class="plan-list">' + svc.planPlantilla.map(function (x) {
         return '<li><span>' + esc(x.momento) + '</span><strong>' + (x.detalle === PENDING ? '<span class="pending">' + PENDING + '</span>' : esc(x.detalle)) + '</strong></li>';
       }).join('') + '</ul>';
@@ -463,7 +713,7 @@
       '</article>' +
       '<article class="card">' +
         '<div class="card-head"><h2 class="h-card">En cada visita</h2></div>' +
-        '<ul class="chips">' + svc.consumos.map(function (c) { return '<li class="chip chip-green">' + esc(c.nombre) + '</li>'; }).join('') + '</ul>' +
+        '<ul class="tag-list">' + svc.consumos.map(function (c) { return '<li class="tag tag-green">' + esc(c.nombre) + '</li>'; }).join('') + '</ul>' +
         '<p class="muted small">Según tu tipo de usuario: ' + esc(svc.nombre) + '.</p>' +
       '</article>' +
     '</div>';
@@ -491,7 +741,7 @@
   function personRow(p) {
     var la = S.lastActivity(p);
     return '<li><a class="p-row" href="#/lili/p/' + esc(p.id) + '">' +
-      '<span class="avatar sm" style="--ac:' + typeColor(p.type) + '">' + esc(initials(p.name)) + '</span>' +
+      '<span class="av sm" style="--ac:' + typeColor(p.type) + '">' + esc(initials(p.name)) + '</span>' +
       '<span class="p-main"><strong>' + esc(p.name) + '</strong>' + demoBadge(p) +
         '<small>' + esc(S.service(p.type).nombre) + ' · últ. actividad ' + relDays(la) + '</small></span>' +
       '<span class="p-side">' + statusBadge(p.status) +
@@ -560,7 +810,7 @@
       '</div>' +
 
       (follow.length ? '<article class="card follow-card"><h2 class="h-card">' + icon('cal') + 'Seguimientos de hoy</h2><ul class="mini-people">' +
-        follow.slice(0, 8).map(function (p) { return '<li><a href="#/lili/p/' + esc(p.id) + '"><span class="avatar xs" style="--ac:' + typeColor(p.type) + '">' + esc(initials(p.name)) + '</span>' + esc(p.name) + '</a></li>'; }).join('') +
+        follow.slice(0, 8).map(function (p) { return '<li><a href="#/lili/p/' + esc(p.id) + '"><span class="av xs" style="--ac:' + typeColor(p.type) + '">' + esc(initials(p.name)) + '</span>' + esc(p.name) + '</a></li>'; }).join('') +
         (follow.length > 8 ? '<li><button class="link-btn" type="button" data-action="quick" data-f="follow-today">Ver los ' + follow.length + '</button></li>' : '') +
       '</ul></article>' : '') +
 
@@ -641,9 +891,9 @@
     return '<section class="wrap">' +
       '<a class="back" href="#/lili">' + icon('back') + 'Todas las personas</a>' +
       '<div class="card person-head">' +
-        '<span class="avatar lg" style="--ac:' + typeColor(p.type) + '">' + esc(initials(p.name)) + '</span>' +
+        '<span class="av lg" style="--ac:' + typeColor(p.type) + '">' + esc(initials(p.name)) + '</span>' +
         '<div class="ph-main"><h1 class="h-page">' + esc(p.name) + '</h1>' +
-          '<p class="tags">' + statusBadge(p.status) + '<span class="badge" style="--bc:' + typeColor(p.type) + '">' + esc(svc.nombre) + '</span>' + demoBadge(p) + '</p>' +
+          '<p class="tags">' + statusBadge(p.status) + '<span class="badge badge-type" style="--bc:' + typeColor(p.type) + '">' + esc(svc.nombre) + '</span>' + demoBadge(p) + '</p>' +
           '<p class="muted small">' + esc(p.email) + ' · desde ' + dShort(p.createdAt) + '</p></div>' +
         '<div class="ph-actions">' +
           '<a class="btn btn-soft" href="' + wa(templates(p)[3][1]) + '" target="_blank" rel="noopener">' + icon('chat') + 'WhatsApp</a>' +
@@ -654,12 +904,12 @@
         (p.phone ? '' : '<p class="fine ph-note">Persona demo sin teléfono: WhatsApp se abre para elegir el contacto.</p>') +
       '</div>' +
 
-      '<div class="tiles tiles-5">' +
-        '<div class="tile"><p class="t-k">Última medición</p><p class="t-v">' + (last ? num(last.peso) + ' <small>kg</small>' : '—') + '</p><p class="t-s">' + (last ? dShort(last.date) : 'sin registros') + '</p></div>' +
-        '<div class="tile"><p class="t-k">Peso desde el inicio</p><p class="t-v">' + deltaText(p, 'peso', 'kg') + '</p><p class="t-s">' + p.measurements.length + ' registros</p></div>' +
-        '<div class="tile"><p class="t-k">Check-ins 14 días</p><p class="t-v">' + pct(S.checkinRate(p, 14)) + '</p><p class="t-s">' + (S.hasCheckinToday(p) ? 'hizo check-in hoy' : 'sin check-in hoy') + '</p></div>' +
-        '<div class="tile"><p class="t-k">Consumo 14 días</p><p class="t-v">' + pct(S.consumptionRate(p, 14)) + '</p><p class="t-s">de lo que le toca</p></div>' +
-        '<div class="tile"><p class="t-k">Última actividad</p><p class="t-v t-sm">' + relDays(lastDate) + '</p><p class="t-s">próx. cita ' + (p.nextAppointment ? dShort(p.nextAppointment) : '—') + '</p></div>' +
+      '<div class="kgrid tiles-5">' +
+        '<div class="ktile"><p class="t-k">Última medición</p><p class="t-v">' + (last ? num(last.peso) + ' <small>kg</small>' : '—') + '</p><p class="t-s">' + (last ? dShort(last.date) : 'sin registros') + '</p></div>' +
+        '<div class="ktile"><p class="t-k">Peso desde el inicio</p><p class="t-v">' + deltaText(p, 'peso', 'kg') + '</p><p class="t-s">' + p.measurements.length + ' registros</p></div>' +
+        '<div class="ktile"><p class="t-k">Check-ins 14 días</p><p class="t-v">' + pct(S.checkinRate(p, 14)) + '</p><p class="t-s">' + (S.hasCheckinToday(p) ? 'hizo check-in hoy' : 'sin check-in hoy') + '</p></div>' +
+        '<div class="ktile"><p class="t-k">Consumo 14 días</p><p class="t-v">' + pct(S.consumptionRate(p, 14)) + '</p><p class="t-s">de lo que le toca</p></div>' +
+        '<div class="ktile"><p class="t-k">Última actividad</p><p class="t-v t-sm">' + relDays(lastDate) + '</p><p class="t-s">próx. cita ' + (p.nextAppointment ? dShort(p.nextAppointment) : '—') + '</p></div>' +
       '</div>' +
 
       '<div class="grid-2">' +
@@ -673,7 +923,7 @@
             '<button class="btn btn-primary btn-block" type="submit">Guardar CRM</button>' +
           '</form></article>' +
 
-        '<article class="card notes-card"><div class="card-head"><h2 class="h-card">' + icon('lock') + 'Notas internas</h2><span class="badge badge-violet">Solo las ve Lili</span></div>' +
+        '<article class="card notes-card"><div class="card-head"><h2 class="h-card">' + icon('lock') + 'Notas internas</h2><span class="badge badge-accent">Solo las ve Lili</span></div>' +
           '<form data-form="note" data-id="' + esc(p.id) + '" class="form-tight"><label class="field"><span class="sr">Nueva nota</span><textarea name="text" rows="3" placeholder="Escribe una nota que la persona no verá" required></textarea></label>' +
           '<button class="btn btn-soft btn-block" type="submit">' + icon('plus') + 'Agregar nota</button></form>' +
           '<ul class="notes">' + notes + '</ul></article>' +
@@ -713,7 +963,7 @@
         '<p class="muted">Dos caminos, explicados paso a paso. Elige el que va contigo.</p></div>' +
       '<div class="grid-2">' +
         '<article class="card profile">' +
-          '<span class="avatar lg">' + esc(initials(CFG.nombreLili)) + '</span>' +
+          '<span class="av lg">' + esc(initials(CFG.nombreLili)) + '</span>' +
           '<div><h2 class="h-card">' + esc(CFG.nombreLili) + '</h2><p class="muted small">Coach de bienestar y belleza · trabaja nutrición con productos Herbalife</p>' +
           '<p class="fine">Foto y descripción por confirmar con Lili.</p></div>' +
           contactButtons() +
@@ -724,7 +974,7 @@
           copyField('3 primeras letras', CFG.herbalifeTresLetras) +
           copyField('Enlace de Distribuidor', link) +
           (link ? '<a class="btn btn-soft btn-block" href="' + esc(link) + '" target="_blank" rel="noopener">Abrir enlace ' + icon('arrow') + '</a>' : '') +
-          '<p class="fine">Se editan en <code>app/js/config.js</code>.</p>' +
+          '<p class="fine">Se editan en <code>assets/js/config.js</code>.</p>' +
         '</article>' +
       '</div>' +
       '<h2 class="h-section">Los dos caminos</h2>' +
@@ -795,7 +1045,6 @@
   // Router
   // ===================================================================
   var routes = [
-    [/^#?\/?$/, function () { return vLanding(); }, 'inicio'],
     [/^#\/registro$/, function () { return vRegister(); }, 'panel'],
     [/^#\/registro\/herbalife$/, function () { return vRegisterHerbalife(); }, 'panel'],
     [/^#\/panel(?:\/(hoy|progreso|plan))?$/, function (m) { return vUserPanel(m[1]); }, 'panel'],
@@ -805,6 +1054,14 @@
     [/^#\/imprimir\/(avance|certificado)\/([\w-]+)$/, function (m, q) { return vPrint(m[1], m[2], q.auto === '1'); }, 'print']
   ];
 
+  function demoLogin() {
+    var st = S.state;
+    st.currentUserId = st.people.find(function (p) { return p.demo; }).id;
+    S.save();
+    location.replace('#/panel/hoy');
+    toast('Entraste con el perfil demo');
+  }
+
   var lastPath = null;
   function render() {
     var raw = location.hash || '#/';
@@ -812,6 +1069,8 @@
     var path = qi >= 0 ? raw.slice(0, qi) : raw;
     var query = {};
     if (qi >= 0) raw.slice(qi + 1).split('&').forEach(function (kv) { var a = kv.split('='); query[a[0]] = decodeURIComponent(a[1] || ''); });
+
+    if (path === '#/demo') { demoLogin(); return; }
 
     var html = null, section = '';
     for (var i = 0; i < routes.length; i++) {
@@ -847,15 +1106,8 @@
     if (a === 'print') { window.print(); return; }
     if (a === 'back') { if (history.length > 1) history.back(); else location.hash = '#/'; return; }
 
-    if (a === 'demo-login') {
-      st.currentUserId = st.people.find(function (p) { return p.demo; }).id;
-      S.save(); location.hash = '#/panel/hoy'; toast('Entraste con el perfil demo'); return;
-    }
+    if (a === 'demo-login') { demoLogin(); return; }
     if (a === 'logout') { st.currentUserId = null; S.save(); location.hash = '#/'; return; }
-    if (a === 'reset-demo') {
-      if (confirm('¿Reiniciar la demo? Se borran los datos guardados en este navegador.')) { S.reset(); filt = { q: '', type: '', status: '', noCheckin: false, followToday: false }; location.hash = '#/'; render(); toast('Demo reiniciada'); }
-      return;
-    }
 
     if (a === 'toggle-consumo') {
       var p = S.current(); if (!p) return;
@@ -1042,6 +1294,12 @@
     toast('Resumen descargado');
   }
 
-  window.addEventListener('hashchange', render);
-  render();
+  window.LiliApp = {
+    render: render,
+    reload: function () {
+      S.reset();
+      filt = { q: '', type: '', status: '', noCheckin: false, followToday: false };
+      listLimit = PAGE;
+    }
+  };
 })();

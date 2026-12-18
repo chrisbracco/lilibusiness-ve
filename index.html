@@ -4,103 +4,92 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lilibeth Leaño · Imagen personal y bienestar — Propuesta boceto</title>
-  <meta name="description" content="Propuesta boceto de landing para Lilibeth Leaño (@lilibusiness.ve): estrategia de imagen personal, estética, belleza y bienestar. Vista de referencia, no es el sitio oficial.">
-  <!-- Es una propuesta: no debe indexarse como sitio oficial -->
+  <meta name="description" content="Propuesta boceto para Lilibeth Leaño (@lilibusiness.ve): imagen personal y bienestar, con registro, seguimiento y panel de gestión en una sola experiencia. Vista de referencia con datos demo.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#F7F2EC">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%239C4B55'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='28' fill='%23F7F2EC'%3ELL%3C/text%3E%3C/svg%3E">
-
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%239C4B55'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='28' fill='%23FFFFFF'%3ELL%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
-
-  <script>
-    // Activa los estados iniciales de animación solo con JS; si las librerías no cargan, se revierte.
-    document.documentElement.classList.add('js');
-    setTimeout(function () {
-      if (!document.documentElement.classList.contains('motion-ready')) {
-        document.documentElement.classList.remove('js');
-      }
-    }, 4000);
-  </script>
+  <script>document.documentElement.className += ' js';</script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#inicio">Saltar al contenido</a>
 
-  <!-- Aviso de propuesta -->
   <div class="proposal-bar" role="note">
     <span class="dot" aria-hidden="true"></span>
-    <p><strong>Propuesta boceto</strong> para @lilibusiness.ve · Vista de referencia, no es el sitio oficial. Fotos, testimonios, cifras y precios son de demostración.</p>
-    <a class="proposal-link" href="app/index.html">Ver propuesta de la app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p><strong>Propuesta boceto</strong> para @lilibusiness.ve · Vista de referencia, no es el sitio oficial. Fotos, testimonios, cifras, precios y datos de la app son de demostración.</p>
   </div>
 
-  <header class="site-header" data-header>
-    <a class="brand" href="#inicio" aria-label="Lilibeth Leaño, inicio">
+  <span class="top-sentinel" aria-hidden="true"></span>
+
+  <header class="site-header glass-blur">
+    <a class="brand" href="#/" aria-label="Lilibeth Leaño, inicio">
       <span class="brand-mark" aria-hidden="true">LL</span>
       <span class="brand-name">Lilibeth Leaño</span>
     </a>
-    <nav class="nav" aria-label="Secciones">
+    <nav class="nav nav-landing" aria-label="Secciones">
       <a href="#ofrezco">Qué ofrezco</a>
-      <a href="#comunidad">Comunidad</a>
+      <a href="#seguimiento">Tu seguimiento</a>
       <a href="#paquetes">Paquetes</a>
+      <a href="#/herbalife">Herbalife</a>
     </nav>
-    <a class="btn btn-small" href="#agenda">Agendar</a>
+    <nav class="nav nav-app" aria-label="Navegación de la app">
+      <a href="#/" data-nav="inicio">Inicio</a>
+      <a href="#/panel" data-nav="panel">Mi panel</a>
+      <a href="#/lili" data-nav="lili">Panel de Lili</a>
+      <a href="#/herbalife" data-nav="herbalife">Herbalife</a>
+    </nav>
+    <a class="btn btn-small btn-primary header-cta" href="#/registro">Empieza ya</a>
   </header>
 
-  <main>
+  <!-- =========================== LANDING =========================== -->
+  <main id="landing">
 
     <!-- 01 · OPENING -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true">
-        <span class="orb orb-a"></span>
-        <span class="orb orb-b"></span>
-      </div>
-
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow" data-hero-fade>
+          <p class="eyebrow intro" style="--i:0">
             <span class="eyebrow-line" aria-hidden="true"></span>
             Estratega de imagen personal &amp; coach de bienestar
           </p>
-
           <h1 class="hero-title" id="hero-title">
-            <span class="line"><span class="line-inner">Imagen con</span></span>
-            <span class="line"><span class="line-inner"><em>propósito,</em></span></span>
-            <span class="line"><span class="line-inner">bienestar con</span></span>
-            <span class="line"><span class="line-inner"><em>método.</em></span></span>
+            <span class="line"><span class="line-inner" style="--i:1">Imagen con</span></span>
+            <span class="line"><span class="line-inner" style="--i:2"><em>propósito,</em></span></span>
+            <span class="line"><span class="line-inner" style="--i:3">bienestar con</span></span>
+            <span class="line"><span class="line-inner" style="--i:4"><em>método.</em></span></span>
           </h1>
-
-          <p class="hero-lead" data-hero-fade>
+          <p class="hero-lead intro" style="--i:5">
             Soy <strong>Lilibeth Leaño</strong>. Uno imagen personal, hábitos de bienestar y comunidad en un mismo acompañamiento, para que te veas, te sientas y te proyectes en coherencia con quien eres.
           </p>
-
-          <div class="hero-actions" data-hero-fade>
-            <a class="btn btn-primary" href="#agenda" data-magnetic>
-              Agenda tu evaluación de bienestar
+          <div class="hero-actions intro" style="--i:6">
+            <a class="btn btn-primary" href="#/registro">
+              Empieza ya
               <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="btn btn-ghost" href="#ofrezco">Cómo trabajo</a>
+            <a class="btn btn-ghost" href="#/demo">Ver con perfil demo</a>
           </div>
-
-          <ul class="hero-facts" data-hero-fade>
+          <ul class="hero-facts intro" style="--i:7">
             <li><span>Imagen</span> y estilo con propósito</li>
             <li><span>Bienestar</span> y nutrición</li>
             <li><span>Xtreme Bike</span> · instructora</li>
           </ul>
         </div>
 
-        <figure class="hero-portrait" data-portrait>
+        <figure class="hero-portrait intro" style="--i:3">
           <div class="portrait-frame">
             <!-- Placeholder: reemplazar por retrato real de Lilibeth (ver README) -->
-            <div class="portrait-media" data-portrait-media>
+            <div class="portrait-media">
               <svg class="portrait-arcs" viewBox="0 0 400 520" aria-hidden="true">
                 <path d="M40 520V200a160 160 0 0 1 320 0v320"/>
                 <path d="M80 520V210a120 120 0 0 1 240 0v310"/>
                 <path d="M120 520V220a80 80 0 0 1 160 0v300"/>
               </svg>
-              <div class="monogram" aria-hidden="true">
-                <span class="m-l1">L</span><span class="m-l2">L</span>
-              </div>
+              <div class="monogram" aria-hidden="true"><span class="m-l1">L</span><span class="m-l2">L</span></div>
               <p class="portrait-name" aria-hidden="true">Lilibeth Leaño</p>
             </div>
           </div>
@@ -108,12 +97,11 @@
             <span class="demo-tag">Foto pendiente</span>
             Retrato de Lilibeth · se integra cuando ella comparta sus fotos
           </figcaption>
-
-          <div class="float-card float-a" data-float>
+          <div class="float-card glass-blur float-a">
             <span class="float-k">Puerta de entrada</span>
             <span class="float-v">Evaluación de bienestar</span>
           </div>
-          <div class="float-card float-b" data-float>
+          <div class="float-card glass-blur float-b">
             <span class="float-k">Comunidad</span>
             <span class="float-v">~6.900 en Instagram</span>
           </div>
@@ -129,37 +117,29 @@
     </section>
 
     <!-- 02 · QUÉ OFRECE / CÓMO TRABAJA -->
-    <section class="section offer" id="ofrezco" aria-labelledby="offer-title">
+    <section class="section offer wash" id="ofrezco" aria-labelledby="offer-title">
       <div class="container">
-        <header class="section-head" data-reveal>
+        <header class="section-head rv">
           <p class="eyebrow"><span class="num">02</span> Qué ofrezco</p>
           <h2 id="offer-title">Tres áreas, <em>un mismo</em> acompañamiento.</h2>
           <p class="section-intro">Tu imagen no está separada de cómo te sientes. Por eso trabajo lo visible y lo cotidiano al mismo tiempo, a tu ritmo y con alguien al lado.</p>
         </header>
 
         <div class="pillars">
-          <article class="pillar" data-reveal>
-            <svg class="pillar-icon" viewBox="0 0 48 48" aria-hidden="true">
-              <path d="M14 41V20a10 10 0 0 1 20 0v21z"/><path d="M9 41h30"/><path d="M19 22c.6-3 2.8-5.3 6-5.8"/>
-            </svg>
+          <article class="pillar glass rv">
+            <svg class="pillar-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 41V20a10 10 0 0 1 20 0v21z"/><path d="M9 41h30"/><path d="M19 22c.6-3 2.8-5.3 6-5.8"/></svg>
             <p class="pillar-num">01</p>
             <h3>Imagen y estilo con propósito</h3>
             <p>Estilo, colores y guardarropa alineados a tu momento personal y profesional. Tu imagen como herramienta para comunicar quién eres, no como disfraz.</p>
           </article>
-
-          <article class="pillar" data-reveal>
-            <svg class="pillar-icon" viewBox="0 0 48 48" aria-hidden="true">
-              <path d="M11 37C11 21 21 12 38 10c0 17-9 27-27 27z"/><path d="M11 37l16-16"/><path d="M20 28h7v-7"/>
-            </svg>
+          <article class="pillar glass rv" style="--d:.08s">
+            <svg class="pillar-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 37C11 21 21 12 38 10c0 17-9 27-27 27z"/><path d="M11 37l16-16"/><path d="M20 28h7v-7"/></svg>
             <p class="pillar-num">02</p>
             <h3>Estética, belleza y bienestar</h3>
             <p>Hábitos, nutrición y rutinas de cuidado con acompañamiento cercano, apoyados en productos Herbalife. Sin extremos ni promesas mágicas: constancia y seguimiento.</p>
           </article>
-
-          <article class="pillar" data-reveal>
-            <svg class="pillar-icon" viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="3"/><path d="M24 9v12M24 27v12M9 24h12M27 24h12M13.4 13.4l8.5 8.5M26.1 26.1l8.5 8.5M34.6 13.4l-8.5 8.5M21.9 26.1l-8.5 8.5"/>
-            </svg>
+          <article class="pillar glass rv" style="--d:.16s">
+            <svg class="pillar-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="3"/><path d="M24 9v12M24 27v12M9 24h12M27 24h12M13.4 13.4l8.5 8.5M26.1 26.1l8.5 8.5M34.6 13.4l-8.5 8.5M21.9 26.1l-8.5 8.5"/></svg>
             <p class="pillar-num">03</p>
             <h3>Movimiento y energía</h3>
             <p>Clases de Xtreme Bike para moverte en comunidad: música, ritmo y la constancia que se contagia cuando entrenas acompañada.</p>
@@ -167,115 +147,133 @@
         </div>
 
         <div class="process" id="como-trabajo">
-          <div class="process-aside" data-reveal>
+          <div class="process-aside rv">
             <p class="eyebrow">Cómo trabajo</p>
             <h3 class="process-title">Un proceso claro, <em>de principio a fin.</em></h3>
-            <p class="muted">Nada de pizarras ni papelitos: cada paso queda agendado y con seguimiento.</p>
+            <p class="muted">Nada de pizarras ni papelitos: cada paso queda registrado y con seguimiento.</p>
           </div>
-
-          <div class="steps-wrap" data-steps>
-          <span class="steps-line" aria-hidden="true"><span class="steps-line-fill" data-steps-fill></span></span>
-          <ol class="steps">
-            <li class="step" data-reveal>
-              <span class="step-num">01</span>
-              <div>
-                <h4>Evaluación de bienestar</h4>
-                <p>Conversamos sobre tus objetivos y tomamos mediciones de referencia: peso, porcentaje de grasa y edad biológica. Es un punto de partida, no un diagnóstico médico.</p>
-              </div>
-            </li>
-            <li class="step" data-reveal>
-              <span class="step-num">02</span>
-              <div>
-                <h4>Plan a tu medida</h4>
-                <p>Definimos qué trabajar en imagen y qué hábitos ajustar, con metas realistas para tu agenda y tu estilo de vida.</p>
-              </div>
-            </li>
-            <li class="step" data-reveal>
-              <span class="step-num">03</span>
-              <div>
-                <h4>Acompañamiento cercano</h4>
-                <p>Seguimiento constante, ajustes sobre la marcha y re-evaluaciones para ver tu avance con datos, no con suposiciones.</p>
-              </div>
-            </li>
-            <li class="step" data-reveal>
-              <span class="step-num">04</span>
-              <div>
-                <h4>Comunidad</h4>
-                <p>Clases, retos y experiencias como el Spa &amp; Brunch para que el proceso no se sienta solitario.</p>
-              </div>
-            </li>
-          </ol>
+          <div class="steps-wrap">
+            <span class="steps-line" aria-hidden="true"><span class="steps-line-fill"></span></span>
+            <ol class="steps">
+              <li class="step rv"><span class="step-num">01</span><div><h4>Evaluación de bienestar</h4><p>Conversamos sobre tus objetivos y tomamos mediciones de referencia: peso, porcentaje de grasa y edad biológica. Es un punto de partida, no un diagnóstico médico.</p></div></li>
+              <li class="step rv"><span class="step-num">02</span><div><h4>Plan a tu medida</h4><p>Definimos qué trabajar en imagen y qué hábitos ajustar, con metas realistas para tu agenda y tu estilo de vida.</p></div></li>
+              <li class="step rv"><span class="step-num">03</span><div><h4>Acompañamiento cercano</h4><p>Seguimiento constante, ajustes sobre la marcha y re-evaluaciones para ver tu avance con datos, no con suposiciones.</p></div></li>
+              <li class="step rv"><span class="step-num">04</span><div><h4>Comunidad</h4><p>Clases, retos y experiencias como el Spa &amp; Brunch para que el proceso no se sienta solitario.</p></div></li>
+            </ol>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 · RESULTADOS Y COMUNIDAD -->
+    <!-- 03 · TU SEGUIMIENTO (la app, dentro de la misma experiencia) -->
+    <section class="section track" id="seguimiento" aria-labelledby="track-title">
+      <div class="container">
+        <div class="track-grid">
+          <div class="track-copy rv">
+            <p class="eyebrow"><span class="num">03</span> Tu seguimiento</p>
+            <h2 id="track-title">Tu bienestar, <em>sin papelitos.</em></h2>
+            <p class="section-intro">Registra lo que comes, tus medidas y lo que tomas en cada visita. Lili ve tu avance antes de atenderte y dedica el tiempo a lo importante: acompañarte.</p>
+            <ul class="track-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Check-in de comidas en segundos</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tu progreso en una gráfica, con tus propios datos</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lo que te toca tomar hoy, según tu tipo de usuario</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#/registro">Empieza ya <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-ghost" href="#/demo">Ver con perfil demo</a>
+            </div>
+          </div>
+
+          <div class="phone glass rv" style="--d:.1s" aria-hidden="true">
+            <div class="phone-top"><span>Hoy</span><span class="demo-tag">Demo</span></div>
+            <div class="pv-card">
+              <p class="pv-k">Lo que te toca hoy</p>
+              <p class="pv-row done"><i></i>Batido</p>
+              <p class="pv-row done"><i></i>Potecito 1</p>
+              <p class="pv-row"><i></i>Potecito 2</p>
+            </div>
+            <div class="pv-card">
+              <p class="pv-k">Tu progreso</p>
+              <svg class="pv-chart" viewBox="0 0 240 80"><path class="pv-area" d="M8 18 L64 24 L120 36 L176 44 L232 58 L232 76 L8 76 Z"/><path class="pv-line" d="M8 18 L64 24 L120 36 L176 44 L232 58"/><g class="pv-dots"><circle cx="8" cy="18" r="3.5"/><circle cx="64" cy="24" r="3.5"/><circle cx="120" cy="36" r="3.5"/><circle cx="176" cy="44" r="3.5"/><circle cx="232" cy="58" r="3.5"/></g></svg>
+            </div>
+            <div class="pv-card pv-cta">Próxima cita · jueves</div>
+          </div>
+        </div>
+
+        <div class="track-cards">
+          <a class="track-card glass rv" href="#/panel">
+            <span class="tc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+            <h3>Para ti</h3>
+            <p>Check-in de comidas, medidas con su gráfica, consumo del día y tu plan de alimentación.</p>
+            <span class="tc-link">Ver mi panel →</span>
+          </a>
+          <a class="track-card glass rv" href="#/lili" style="--d:.08s">
+            <span class="tc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-5 4 3 5-7"/></svg></span>
+            <h3>Para Lili</h3>
+            <p>Cómo va cada persona antes de atenderla, quién no hizo check-in, seguimientos del día y un CRM ligero.</p>
+            <span class="tc-link">Ver panel de Lili →</span>
+          </a>
+          <a class="track-card glass rv" href="#/herbalife" style="--d:.16s">
+            <span class="tc-icon tc-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-15 15z"/><path d="M5 19l8-8"/></svg></span>
+            <h3>Herbalife con Lili</h3>
+            <p>Los dos caminos para registrarte con Lili como patrocinadora, explicados paso a paso.</p>
+            <span class="tc-link">Ver cómo →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · RESULTADOS Y COMUNIDAD -->
     <section class="section community" id="comunidad" aria-labelledby="community-title">
       <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow"><span class="num">03</span> Resultados y comunidad</p>
+        <header class="section-head rv">
+          <p class="eyebrow"><span class="num">04</span> Resultados y comunidad</p>
           <h2 id="community-title">Lo que pasa cuando <em>te acompañan.</em></h2>
         </header>
 
-        <div class="demo-note" data-reveal>
+        <div class="demo-note glass rv">
           <span class="demo-tag">Boceto</span>
           <p>Las cifras marcadas como demo y los testimonios de esta sección son ilustrativos. Se reemplazan por datos y opiniones reales, con autorización de cada clienta.</p>
         </div>
 
         <div class="stats">
-          <div class="stat" data-reveal>
-            <p class="stat-value"><span class="stat-prefix">~</span><span data-count="6900">6.900</span></p>
-            <p class="stat-label">personas siguen @lilibusiness.ve en Instagram</p>
-          </div>
-          <div class="stat" data-reveal>
-            <p class="stat-value"><span data-count="150">150</span><span class="stat-suffix">+</span></p>
-            <p class="stat-label">evaluaciones de bienestar realizadas</p>
-            <span class="demo-tag">Cifra demo</span>
-          </div>
-          <div class="stat" data-reveal>
-            <p class="stat-value"><span data-count="12">12</span></p>
-            <p class="stat-label">experiencias Spa &amp; Brunch</p>
-            <span class="demo-tag">Cifra demo</span>
-          </div>
-          <div class="stat" data-reveal>
-            <p class="stat-value"><span data-count="4">4</span></p>
-            <p class="stat-label">clases de Xtreme Bike por semana</p>
-            <span class="demo-tag">Cifra demo</span>
-          </div>
+          <div class="stat rv"><p class="stat-value"><span class="stat-prefix">~</span><span data-count="6900">6.900</span></p><p class="stat-label">personas siguen @lilibusiness.ve en Instagram</p></div>
+          <div class="stat rv"><p class="stat-value"><span data-count="150">150</span><span class="stat-suffix">+</span></p><p class="stat-label">evaluaciones de bienestar realizadas</p><span class="demo-tag">Cifra demo</span></div>
+          <div class="stat rv"><p class="stat-value"><span data-count="12">12</span></p><p class="stat-label">experiencias Spa &amp; Brunch</p><span class="demo-tag">Cifra demo</span></div>
+          <div class="stat rv"><p class="stat-value"><span data-count="4">4</span></p><p class="stat-label">clases de Xtreme Bike por semana</p><span class="demo-tag">Cifra demo</span></div>
         </div>
 
-        <blockquote class="statement" data-statement>
+        <blockquote class="statement rv">
           <p>“No se trata de cambiar quién eres, sino de que tu imagen <em>y tu energía</em> cuenten tu historia.”</p>
         </blockquote>
 
         <div class="testimonials">
-          <figure class="testimonial" data-reveal>
+          <figure class="testimonial glass rv">
             <span class="demo-tag">Testimonio demo</span>
             <blockquote>“Entendí qué me favorece y por qué. Ahora me visto en minutos y salgo segura de lo que proyecto.”</blockquote>
-            <figcaption><span class="avatar" aria-hidden="true">C</span><span><strong>Clienta</strong> · Asesoría de imagen<br><small>Nombre por confirmar</small></span></figcaption>
+            <figcaption><span class="t-avatar" aria-hidden="true">C</span><span><strong>Clienta</strong> · Asesoría de imagen<br><small>Nombre por confirmar</small></span></figcaption>
           </figure>
-          <figure class="testimonial" data-reveal>
+          <figure class="testimonial glass rv" style="--d:.08s">
             <span class="demo-tag">Testimonio demo</span>
             <blockquote>“Lo que más valoro es el seguimiento: siempre hay alguien pendiente de cómo voy, sin juicios.”</blockquote>
-            <figcaption><span class="avatar" aria-hidden="true">C</span><span><strong>Clienta</strong> · Acompañamiento de bienestar<br><small>Nombre por confirmar</small></span></figcaption>
+            <figcaption><span class="t-avatar" aria-hidden="true">C</span><span><strong>Clienta</strong> · Acompañamiento de bienestar<br><small>Nombre por confirmar</small></span></figcaption>
           </figure>
-          <figure class="testimonial" data-reveal>
+          <figure class="testimonial glass rv" style="--d:.16s">
             <span class="demo-tag">Testimonio demo</span>
             <blockquote>“El Spa &amp; Brunch fue una tarde para mí, rodeada de mujeres que se apoyan de verdad.”</blockquote>
-            <figcaption><span class="avatar" aria-hidden="true">C</span><span><strong>Clienta</strong> · Spa &amp; Brunch Experience<br><small>Nombre por confirmar</small></span></figcaption>
+            <figcaption><span class="t-avatar" aria-hidden="true">C</span><span><strong>Clienta</strong> · Spa &amp; Brunch Experience<br><small>Nombre por confirmar</small></span></figcaption>
           </figure>
         </div>
 
         <div class="gallery" aria-label="Galería de comunidad (fotos pendientes)">
-          <div class="tile tile-1" data-speed="-6"><div class="tile-in"><span class="tile-label">Spa &amp; Brunch Experience</span><span class="demo-tag">Foto pendiente</span></div></div>
-          <div class="tile tile-2" data-speed="6"><div class="tile-in"><span class="tile-label">Clase de Xtreme Bike</span><span class="demo-tag">Foto pendiente</span></div></div>
-          <div class="tile tile-3" data-speed="-3"><div class="tile-in"><span class="tile-label">Asesoría de imagen</span><span class="demo-tag">Foto pendiente</span></div></div>
-          <div class="tile tile-4" data-speed="5"><div class="tile-in"><span class="tile-label">Evaluación de bienestar</span><span class="demo-tag">Foto pendiente</span></div></div>
-          <div class="tile tile-5" data-speed="-5"><div class="tile-in"><span class="tile-label">Comunidad</span><span class="demo-tag">Foto pendiente</span></div></div>
+          <div class="tile tile-1 rv"><span class="tile-label">Spa &amp; Brunch Experience</span><span class="demo-tag">Foto pendiente</span></div>
+          <div class="tile tile-2 rv"><span class="tile-label">Clase de Xtreme Bike</span><span class="demo-tag">Foto pendiente</span></div>
+          <div class="tile tile-3 rv"><span class="tile-label">Asesoría de imagen</span><span class="demo-tag">Foto pendiente</span></div>
+          <div class="tile tile-4 rv"><span class="tile-label">Evaluación de bienestar</span><span class="demo-tag">Foto pendiente</span></div>
+          <div class="tile tile-5 rv"><span class="tile-label">Comunidad</span><span class="demo-tag">Foto pendiente</span></div>
         </div>
 
-        <article class="event" data-reveal>
+        <article class="event rv">
           <div class="event-copy">
             <p class="eyebrow">Experiencias</p>
             <h3>Spa &amp; Brunch <em>Experience</em></h3>
@@ -291,17 +289,17 @@
       </div>
     </section>
 
-    <!-- 04 · PAQUETES -->
-    <section class="section packages" id="paquetes" aria-labelledby="packages-title">
+    <!-- 05 · PAQUETES -->
+    <section class="section packages wash" id="paquetes" aria-labelledby="packages-title">
       <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow"><span class="num">04</span> Paquetes</p>
+        <header class="section-head rv">
+          <p class="eyebrow"><span class="num">05</span> Paquetes</p>
           <h2 id="packages-title">Elige cómo <em>empezar.</em></h2>
           <p class="section-intro">Tres formas de trabajar juntas. Alcances y precios en definición: esta es una estructura de referencia.</p>
         </header>
 
         <div class="plans">
-          <article class="plan" data-reveal>
+          <article class="plan glass rv">
             <header>
               <svg class="plan-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 33a15 15 0 1 1 30 0"/><path d="M24 33l7-9"/><circle cx="24" cy="33" r="2"/></svg>
               <span class="demo-tag">Boceto</span>
@@ -315,10 +313,10 @@
               <li>Propuesta de siguiente paso, sin compromiso</li>
             </ul>
             <div class="plan-price"><span>Inversión</span><strong>Por definir</strong></div>
-            <a class="btn btn-ghost btn-block js-wa" data-wa-interest="Evaluación de bienestar" href="https://wa.me/?text=Hola%20Lilibeth%2C%20quiero%20agendar%20mi%20evaluaci%C3%B3n%20de%20bienestar." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <a class="btn btn-ghost btn-block" data-wa="Hola Lilibeth, vi tu página y quiero información sobre: Evaluación de bienestar." href="https://wa.me/?text=Hola%20Lilibeth" target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </article>
 
-          <article class="plan plan-featured" data-reveal>
+          <article class="plan plan-featured glass rv" style="--d:.08s">
             <header>
               <svg class="plan-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="24" r="11"/><circle cx="29" cy="24" r="11"/></svg>
               <span class="demo-tag">Boceto</span>
@@ -333,10 +331,10 @@
               <li>Acceso a la comunidad y sus actividades</li>
             </ul>
             <div class="plan-price"><span>Inversión y duración</span><strong>Por definir</strong></div>
-            <a class="btn btn-primary btn-block js-wa" data-wa-interest="Acompañamiento imagen + bienestar" href="https://wa.me/?text=Hola%20Lilibeth%2C%20quiero%20informaci%C3%B3n%20del%20acompa%C3%B1amiento." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <a class="btn btn-primary btn-block" data-wa="Hola Lilibeth, vi tu página y quiero información sobre: Acompañamiento imagen + bienestar." href="https://wa.me/?text=Hola%20Lilibeth" target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </article>
 
-          <article class="plan" data-reveal>
+          <article class="plan glass rv" style="--d:.16s">
             <header>
               <svg class="plan-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 19h22v7a11 11 0 0 1-22 0z"/><path d="M33 21h3a4.5 4.5 0 0 1 0 9h-4"/><path d="M9 41h26"/><path d="M18 9c-1.5 2 1.5 3 0 5M25 9c-1.5 2 1.5 3 0 5"/></svg>
               <span class="demo-tag">Boceto</span>
@@ -350,33 +348,31 @@
               <li>Cupos limitados por edición</li>
             </ul>
             <div class="plan-price"><span>Inversión</span><strong>Según evento</strong></div>
-            <a class="btn btn-ghost btn-block js-wa" data-wa-interest="Experiencias y eventos" href="https://wa.me/?text=Hola%20Lilibeth%2C%20quiero%20saber%20de%20las%20pr%C3%B3ximas%20experiencias." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <a class="btn btn-ghost btn-block" data-wa="Hola Lilibeth, vi tu página y quiero información sobre: Experiencias y eventos." href="https://wa.me/?text=Hola%20Lilibeth" target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 05 · CIERRE / CTA -->
+    <!-- 06 · CIERRE / CTA -->
     <section class="section cta" id="agenda" aria-labelledby="cta-title">
-      <div class="cta-bg" aria-hidden="true"><span class="orb orb-c"></span></div>
       <div class="container cta-grid">
-        <div class="cta-copy" data-reveal>
-          <p class="eyebrow eyebrow-light"><span class="num">05</span> Tu primer paso</p>
+        <div class="cta-copy rv">
+          <p class="eyebrow eyebrow-light"><span class="num">06</span> Tu primer paso</p>
           <h2 id="cta-title" class="cta-title">Empieza por <em>conocerte.</em></h2>
-          <p>Agenda tu evaluación de bienestar: conversamos de tus objetivos, tomamos tus mediciones de referencia y definimos juntas el siguiente paso.</p>
+          <p>Crea tu cuenta y agenda tu evaluación de bienestar: conversamos de tus objetivos, tomamos tus mediciones de referencia y definimos juntas el siguiente paso.</p>
+          <a class="btn btn-light" href="#/registro">Empieza ya <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
 
-        <form class="booking" data-booking data-reveal novalidate>
+        <form class="booking glass-dark rv" data-booking novalidate>
           <div class="booking-head">
             <p>Pre-agenda por WhatsApp</p>
             <span class="demo-tag demo-tag-light">Número pendiente</span>
           </div>
-
           <label class="field">
             <span>Tu nombre</span>
             <input type="text" name="nombre" autocomplete="given-name" placeholder="¿Cómo te llamas?">
           </label>
-
           <fieldset class="field">
             <legend>Me interesa</legend>
             <div class="chips">
@@ -387,7 +383,6 @@
               <label class="chip"><input type="radio" name="interes" value="Clases de Xtreme Bike"><span>Xtreme Bike</span></label>
             </div>
           </fieldset>
-
           <fieldset class="field">
             <legend>Horario preferido</legend>
             <div class="chips">
@@ -396,8 +391,7 @@
               <label class="chip"><input type="radio" name="horario" value="noche"><span>Noche</span></label>
             </div>
           </fieldset>
-
-          <button class="btn btn-light btn-block" type="submit" data-magnetic>
+          <button class="btn btn-light btn-block" type="submit">
             <svg class="icon-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l1.3-3.7A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>
             Agendar evaluación por WhatsApp
           </button>
@@ -407,25 +401,35 @@
     </section>
   </main>
 
+  <!-- =========================== APP (misma página) =========================== -->
+  <main id="app-view" class="app-view" tabindex="-1" hidden aria-live="polite"></main>
+
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
         <p class="footer-brand">Lilibeth Leaño</p>
         <p class="muted">Imagen personal · Estética, belleza y bienestar · Xtreme Bike</p>
-        <a class="link-arrow" href="https://www.instagram.com/lilibusiness.ve/" target="_blank" rel="noopener">@lilibusiness.ve en Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-        <a class="link-arrow" href="app/index.html">Ver propuesta de la app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="footer-aux" href="servicios.html">Servicios a negociar</a>
+        <a class="link-arrow" data-ig href="https://www.instagram.com/lilibusiness.ve/" target="_blank" rel="noopener">@lilibusiness.ve en Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <button class="footer-aux" type="button" data-reset-demo>Reiniciar datos demo</button>
       </div>
       <div class="footer-legal">
-        <p><strong>Propuesta boceto.</strong> Esta página es una vista de referencia de cómo podría verse la presencia digital de Lilibeth Leaño; no es su sitio oficial. Fotos, testimonios, cifras marcadas como demo y precios son de demostración.</p>
-        <p>Las mediciones de la evaluación de bienestar son referencias generales y no sustituyen la consulta con un profesional de la salud. Los resultados varían según cada persona y dependen de sus hábitos. Los productos Herbalife no están destinados a diagnosticar, tratar, curar ni prevenir ninguna enfermedad.</p>
+        <p><strong>Propuesta boceto.</strong> Esta página es una vista de referencia de cómo podría verse la presencia digital de Lilibeth Leaño; no es su sitio oficial. Fotos, testimonios, cifras marcadas como demo, precios y las personas del panel son de demostración. Los datos de la demo se guardan solo en este navegador.</p>
+        <p>Herramienta de registro y seguimiento: las mediciones son referencias generales y no sustituyen la consulta con un profesional de la salud. Los resultados varían según cada persona; no se prometen resultados de salud ni de ingresos. Esta página no es un sitio oficial de Herbalife. Los productos Herbalife no están destinados a diagnosticar, tratar, curar ni prevenir ninguna enfermedad.</p>
       </div>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <!-- Botón flotante (landing, móvil) -->
+  <a class="fab glass-blur" href="#/registro" aria-label="Empieza ya: crear tu cuenta">Empieza ya <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+
+  <!-- Barra de pestañas flotante (app, móvil) -->
+  <nav class="tabbar glass-blur" aria-label="Navegación de la app">
+    <a href="#/" data-nav="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
+    <a href="#/panel" data-nav="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Mi panel</span></a>
+    <a href="#/lili" data-nav="lili"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-5 4 3 5-7"/></svg><span>Lili</span></a>
+    <a href="#/herbalife" data-nav="herbalife"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-15 15z"/><path d="M5 19l8-8"/></svg><span>Herbalife</span></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

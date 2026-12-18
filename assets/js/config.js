@@ -1,8 +1,8 @@
 /* ==========================================================================
-   CONFIGURACIÓN EDITABLE · App boceto de Lili (@lilibusiness.ve)
+   CONFIGURACIÓN EDITABLE · Propuesta boceto de Lili (@lilibusiness.ve)
    --------------------------------------------------------------------------
    Todo lo que dice "POR CONFIRMAR" se completa con datos que entregue Lili.
-   Mientras un campo esté vacío, la app muestra "Por confirmar con Lili"
+   Mientras un campo esté vacío, la página muestra "Por confirmar con Lili"
    y desactiva el botón que lo usa. No hace falta tocar ningún otro archivo.
    ========================================================================== */
 
