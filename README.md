@@ -28,9 +28,22 @@ Es una segunda página, separada de la landing: un **boceto de negociación** co
 
 Nada de lo que propone es definitivo hasta acordarlo por escrito.
 
+## Propuesta de la app (`app/`)
+
+Es una web app boceto, aparte de la landing, para digitalizar el trabajo presencial de Lili:
+
+- Check-in de comidas.
+- Peso y medidas, con su gráfica.
+- Consumo del día según el tipo de usuario.
+- Panel de gestión con CRM.
+- Registro Herbalife con Lili como patrocinadora.
+
+Se abre desde la landing con "Ver propuesta de la app". Los datos son demo y se guardan en `localStorage`. Lo editable está en `app/js/config.js`. El detalle, el stack de producción y lo que falta pedirle a Lili están en [`PROPUESTA.md`](PROPUESTA.md).
+
 ## Cómo verla
 
-- **Local**: abre `index.html` o `servicios.html` en el navegador. Funcionan sin servidor.
+- **Local**: abre `index.html`, `servicios.html` o `app/index.html` en el navegador. Funcionan sin servidor.
+- **Vercel**: importa el repositorio sin configuración ni compilación; es un sitio estático. La app queda en `/app/`.
 - **GitHub Pages**: en *Settings → Pages*, elige la rama `main` y la carpeta `/ (root)`. Quedan publicadas en `https://chrisbracco.github.io/lilibusiness-ve/` y `https://chrisbracco.github.io/lilibusiness-ve/servicios.html`.
 
 Las tipografías (Cormorant Garamond y Manrope) y las animaciones (GSAP, ScrollTrigger y Lenis) se cargan desde CDN. Si no cargan, la página se ve completa, solo que sin animación. Lo mismo pasa si el visitante tiene activado "reducir movimiento".
@@ -44,6 +57,13 @@ assets/css/styles.css    Estilos base compartidos (paleta, tipografía, responsi
 assets/css/servicios.css Estilos propios de servicios.html
 assets/js/main.js        Landing: animaciones, scroll suave y enlaces de WhatsApp
 assets/js/servicios.js   Servicios: animaciones y calculadora de referencia
+app/index.html           Web app boceto (vistas por hash)
+app/css/app.css          Estilos de la app
+app/js/config.js         Configuración editable (WhatsApp, Instagram, Herbalife, servicios)
+app/js/store.js          Datos demo + persistencia en localStorage
+app/js/charts.js         Gráficas SVG propias
+app/js/app.js            Router, vistas y acciones
+PROPUESTA.md             Qué se construyó, qué es demo, stack y pendientes
 ```
 
 ## Pendiente (antes de convertirla en sitio real)

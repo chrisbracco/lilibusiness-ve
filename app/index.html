@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>App de bienestar · Propuesta boceto para @lilibusiness.ve</title>
+  <meta name="description" content="Propuesta boceto de web app para Lili (@lilibusiness.ve): check-in de comidas, medidas y progreso, panel de gestión y registro Herbalife con Lili. Datos demo.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FAF7F5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%238B7AB8'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='28' fill='%23FAF7F5'%3ELL%3C/text%3E%3C/svg%3E">
+  <script>
+    // Si se abre /app sin barra final, se corrige para que las rutas relativas funcionen en cualquier hosting.
+    (function () {
+      var p = location.pathname;
+      if (location.protocol !== 'file:' && /\/app$/.test(p)) location.replace(p + '/' + location.search + location.hash);
+    })();
+  </script>
+  <!-- Tipografías: si no cargan (offline), se usan las del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#view">Saltar al contenido</a>
+
+  <div class="demo-bar no-print" role="note">
+    <span class="demo-pill">Demo</span>
+    <p>Boceto de propuesta · datos ficticios guardados solo en este navegador</p>
+    <nav class="demo-links">
+      <a href="../index.html">Landing</a>
+      <button type="button" data-action="reset-demo">Reiniciar demo</button>
+    </nav>
+  </div>
+
+  <header class="topbar no-print">
+    <a class="brand" href="#/" aria-label="Inicio de la app">
+      <span class="mono">LL</span>
+      <span class="brand-txt"><strong>lilibusiness</strong><small>App de bienestar</small></span>
+    </a>
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#/" data-nav="inicio">Inicio</a>
+      <a href="#/panel" data-nav="panel">Mi panel</a>
+      <a href="#/lili" data-nav="lili">Panel de Lili</a>
+      <a href="#/herbalife" data-nav="herbalife">Herbalife</a>
+    </nav>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="app-foot no-print">
+    <p>Herramienta de registro y seguimiento: no reemplaza la consulta médica ni promete resultados de salud o ingresos. No es un sitio oficial de Herbalife.</p>
+    <p><a href="../index.html">Landing</a> · <a href="../servicios.html">Servicios a negociar</a></p>
+  </footer>
+
+  <nav class="tabbar no-print" aria-label="Navegación principal">
+    <a href="#/" data-nav="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
+    <a href="#/panel" data-nav="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Mi panel</span></a>
+    <a href="#/lili" data-nav="lili"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-5 4 3 5-7"/></svg><span>Lili</span></a>
+    <a href="#/herbalife" data-nav="herbalife"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-15 15z"/><path d="M5 19l8-8"/></svg><span>Herbalife</span></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:2rem">Esta demo necesita JavaScript activado.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
